@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  redis:
+    # Official Redis image from Docker Hub — alpine variant is smaller/faster
+    image: redis:7-alpine
+
+    # Name the container so we can reference it easily
+    container_name: crawler-redis
+
+    # Map port 6379 on your Mac to port 6379 inside the container.
+    # Your NestJS app connects to localhost:6379 — Docker handles the routing.
+    ports:
+      - '6379:6379'
+
+    # Keep Redis data if you restart the container
+    volumes:
+      - redis_data:/data
+
+    # Always restart unless you explicitly stop it
+    restart: unless-stopped
+
+# Named volume — Docker manages where this lives on disk
+volumes:
+  redis_data:
