@@ -1,6 +1,6 @@
 # Web Crawler API
 
-A REST API that crawls websites and pulls out useful data — titles, links, images, scripts, and more. Built with NestJS, BullMQ, and Redis. Supports two crawling modes: a fast lightweight mode for simple pages, and a full headless Chrome mode for JavaScript-heavy sites.
+A REST API that crawls websites and pulls out useful data  titles, links, images, scripts, and more. Built with NestJS, BullMQ, and Redis. Supports two crawling modes: a fast lightweight mode for simple pages, and a full headless Chrome mode for JavaScript-heavy sites.
 
 ---
 
@@ -8,7 +8,7 @@ A REST API that crawls websites and pulls out useful data — titles, links, ima
 
 You send it a URL. It crawls the page in the background and gives you back structured data. You can check the status of any job at any time, and cancel it if you change your mind.
 
-It's async — meaning you submit a job and get a job ID back immediately. The crawling happens behind the scenes. This means you're never sitting there waiting for a slow website to respond.
+It's async  meaning you submit a job and get a job ID back immediately. The crawling happens behind the scenes. This means you're never sitting there waiting for a slow website to respond.
 
 ---
 
