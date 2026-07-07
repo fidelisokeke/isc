@@ -157,6 +157,59 @@ Note: you can only cancel jobs that are still waiting in the queue. If the job i
 
 ---
 
+## Testing with curl
+
+If you prefer the terminal over Swagger, here's how to test all three endpoints:
+
+**Step 1 — Submit a crawl job:**
+```bash
+curl -X POST http://localhost:3002/crawl \
+  -H "Content-Type: application/json" \
+  -d '{"url": "https://example.com", "mode": "simple"}'
+```
+
+You'll get back:
+```json
+{ "jobId": "1" }
+```
+
+**Step 2 — Use that job ID to check the result:**
+```bash
+curl http://localhost:3002/status/1
+```
+
+You'll get back the full crawl result:
+```json
+{
+  "jobId": "1",
+  "url": "https://example.com",
+  "status": "completed",
+  "result": {
+    "url": "https://example.com",
+    "title": "Example Domain",
+    "crawledWith": "axios",
+    "proxy": "none"
+  },
+  "error": null,
+  "createdAt": "2026-07-06T18:05:13.548Z",
+  "finishedAt": "2026-07-06T18:05:19.866Z"
+}
+```
+
+**Step 3 — To cancel a job that hasn't run yet:**
+```bash
+curl -X DELETE http://localhost:3002/cancel/1
+```
+
+To use `browser` mode instead, just change the `mode` field in Step 1:
+```bash
+curl -X POST http://localhost:3002/crawl \
+  -H "Content-Type: application/json" \
+  -d '{"url": "https://example.com", "mode": "browser"}'
+```
+
+---
+
 ## The two crawling modes
 
 This is the main thing to understand about how the crawler works.
