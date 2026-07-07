@@ -12,13 +12,33 @@ It's async — meaning you submit a job and get a job ID back immediately. The c
 
 ---
 
-## Before you start
+## How to run the app
 
-You need two things running before the app will work:
+Follow these steps in order:
 
-**1. Redis** — this is the job queue. The app uses it to store and manage crawl jobs.
+**Step 1 — Install dependencies**
+```bash
+npm install
+```
 
-The project includes a `docker-compose.yml` that spins up Redis for you. Make sure [Docker Desktop](https://www.docker.com/products/docker-desktop/) is installed and running, then:
+**Step 2 — Create your `.env` file**
+
+The repo doesn't include one because it can contain secrets. Create a file called `.env` in the project root with this content:
+
+```env
+PORT=3002
+REDIS_HOST=localhost
+REDIS_PORT=6379
+PROXY_LIST=
+MAX_CONCURRENT=2
+MIN_TIME_MS=1000
+```
+
+Leave `PROXY_LIST` empty for now. See the [Adding proxies](#adding-proxies) section if you need it.
+
+**Step 3 — Start Redis**
+
+Make sure [Docker Desktop](https://www.docker.com/products/docker-desktop/) is installed and running, then:
 
 ```bash
 docker compose up -d
@@ -30,14 +50,7 @@ docker ps
 # you should see crawler-redis in the list with status "Up"
 ```
 
-**2. Node dependencies** — if you haven't already:
-```bash
-npm install
-```
-
----
-
-## Starting the app
+**Step 4 — Start the app**
 
 ```bash
 npm run start:dev
